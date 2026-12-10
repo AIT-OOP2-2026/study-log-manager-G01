@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>勉強記録一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+<h1>{{ title }}</h1>
+<ul class="breadcrumb">
+    <li><a href="{{ url_for('index') }}">HOME</a></li>
+    <li><a href="{{ url_for('study_log.list') }}">勉強記録一覧</a></li>
+</ul>
+
+<a href="{{ url_for('study_log.add') }}">新規勉強記録追加</a>
+<table>
+    <thead>
+    <tr>
+        <th>&nbsp;</th>
+        <th>日付</th>
+        <th>科目</th>
+        <th>勉強時間(分)</th>
+        <th>メモ</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for log in items %}
+    <tr>
+        <td><a href="{{ url_for('study_log.edit', log_id=log.id) }}">編集</a></td>
+        <td>{{ log.study_date }}</td>
+        <td>{{ log.subject.name }}</td>
+        <td>{{ log.minutes }}</td>
+        <td>{{ log.memo }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>
