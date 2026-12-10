@@ -6,11 +6,12 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
-    <h1>注文管理システム</h1>
-    <ul>
-      <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
-      <li><a href="{{ url_for('product.list') }}">製品</a></li>
-      <li><a href="{{ url_for('order.list') }}">注文</a></li>
-    </ul>
+<h1>注文管理システム</h1>
+<ul>
+    <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
+    <li><a href="{{ url_for('product.list') }}">製品</a></li>
+    <li><a href="{{ url_for('order.list') }}">注文</a></li>
+    <li><a href="{{ url_for('study_log.list') }}">勉強記録</a></li>
+</ul>
 </body>
 </html>
