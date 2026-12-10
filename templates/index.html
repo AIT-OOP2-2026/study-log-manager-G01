@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
+
     <h1>勉強管理アプリ</h1>
     <ul>
       <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
@@ -15,5 +16,6 @@
       <li><a href="{{ url_for('task.list') }}">課題</a></li>
       <li><a href="{{ url_for('study_log.list') }}">勉強記録</a></li>
     </ul>
+
 </body>
 </html>

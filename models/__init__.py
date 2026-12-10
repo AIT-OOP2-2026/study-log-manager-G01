@@ -3,12 +3,14 @@ from .db import db
 from .user import User
 from .task import Product
 from .order import Order
+from .study_log import StudyLog
 
 # モデルのリストを定義しておくと、後でまとめて登録しやすくなります
 MODELS = [
     User,
     Product,
     Order,
+    StudyLog,
 ]
 
 # データベースの初期化関数
