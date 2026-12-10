@@ -1,15 +1,16 @@
 from peewee import SqliteDatabase
 from .db import db
 from .user import User
-from .task import Product
-from .order import Order
+from .subject import Subject
+from .task import Task
 from .study_log import StudyLog
 
 # モデルのリストを定義しておくと、後でまとめて登録しやすくなります
+# (Subject を参照する Task / StudyLog は Subject より後ろに置く)
 MODELS = [
     User,
-    Product,
-    Order,
+    Subject,
+    Task,
     StudyLog,
 ]
 
