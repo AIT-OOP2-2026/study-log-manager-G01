@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>課題追加</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>新しい課題を追加</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('task.list') }}">課題一覧</a></li>
+        <li>新規課題</li>
+    </ul>
+
+    <form action="{{ url_for('task.add') }}" method="post">
+        <label>科目:
+            <select name="subject_id" required>
+                {% for subject in subjects %}
+                    <option value="{{ subject.id }}">{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>課題名: <input type="text" name="title" required></label><br>
+        <label>締切: <input type="date" name="due_date" required></label><br>
+        <label>状態:
+            <select name="status" required>
+                {% for s in statuses %}
+                    <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <button type="submit">追加</button>
+    </form>
+</body>
+</html>
