@@ -56,8 +56,6 @@ $ python app.py
 | subject | 外部キー(Subject) | 対象の科目 |
 | title | 文字列 | 課題名 |
 | due_date | 日付 | 締切 |
-| status | 文字列 | 状態(未着手 / 作業中 / 完了) |
-
 ### StudyLog(勉強記録)
 
 | 項目 | 型 | 内容 |
