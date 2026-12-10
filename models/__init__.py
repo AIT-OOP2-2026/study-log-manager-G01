@@ -1,7 +1,7 @@
 from peewee import SqliteDatabase
 from .db import db
 from .user import User
-from .product import Product
+from .task import Product
 from .order import Order
 from .study_log import StudyLog
 

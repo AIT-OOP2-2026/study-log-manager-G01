@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>課題一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('task.list') }}">課題一覧</a></li>
+    </ul>
+
+    <a href="{{ url_for('task.add') }}">新規課題追加</a>
+    <table>
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+                <th>科目</th>
+                <th>課題名</th>
+                <th>締切</th>
+                <th>状態</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in items %}
+            <tr>
+                <td><a href="{{ url_for('task.edit', task_id=task.id) }}">編集</a></td>
+                <td>{{ task.subject.name }}</td>
+                <td>{{ task.title }}</td>
+                <td>{{ task.due_date }}</td>
+                <td>{{ task.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

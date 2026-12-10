@@ -6,4 +6,4 @@ class User(Model):
     age = IntegerField()
 
     class Meta:
-        database = db
+     database = db
