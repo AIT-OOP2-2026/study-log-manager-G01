@@ -4,49 +4,98 @@
     <meta charset="UTF-8">
     <title>勉強管理アプリ</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
-    {# グラフ用。各部品から Chart が使える #}
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 <div class="layout">
 
-    {# ===== 左: メニュー ===== #}
     <nav class="card sidebar">
         <h1>勉強管理アプリ</h1>
-
         <h3>科目</h3>
         <ul>
             <li><a href="{{ url_for('subject.add') }}">新規登録</a></li>
             <li><a href="{{ url_for('subject.list') }}">科目一覧</a></li>
         </ul>
-
         <h3>課題</h3>
         <ul>
             <li><a href="{{ url_for('task.add') }}">新規登録</a></li>
             <li><a href="{{ url_for('task.list') }}">課題一覧</a></li>
         </ul>
-
         <h3>勉強記録</h3>
         <ul>
             <li><a href="{{ url_for('study_log.add') }}">新規登録</a></li>
             <li><a href="{{ url_for('study_log.list') }}">勉強記録一覧</a></li>
         </ul>
-
-        <h3>ユーザー</h3>
-        <ul>
-            <li><a href="{{ url_for('user.add') }}">新規登録</a></li>
-            <li><a href="{{ url_for('user.list') }}">ユーザー一覧</a></li>
-        </ul>
     </nav>
 
-    {# ===== 右: 集計(担当ごとの部品をカードで包む。このファイルはリーダーのみ編集) ===== #}
     <main class="dashboard">
-        <div class="card">{% include 'dashboard/_study_by_subject.html' %}</div>
-        <div class="card">{% include 'dashboard/_upcoming_tasks.html' %}</div>
-        <div class="card wide">{% include 'dashboard/_daily_study.html' %}</div>
-        <div class="card wide">{% include 'dashboard/_subject_overview.html' %}</div>
-    </main>
 
+        <div class="card">
+            <h2>科目別の勉強時間(分)</h2>
+            {% if study_by_subject %}
+            <canvas id="barChart"></canvas>
+            {% else %}<p>勉強記録がまだありません。</p>{% endif %}
+        </div>
+
+        <div class="card">
+            <h2>締切が近い課題</h2>
+            {% if upcoming_tasks %}
+            <table>
+                <tr><th>課題名</th><th>科目</th><th>締切日</th><th>残り</th></tr>
+                {% for t in upcoming_tasks %}
+                <tr>
+                    <td>{{ t.title }}</td><td>{{ t.subject }}</td><td>{{ t.due_date }}</td>
+                    <td>{% if t.days_left == 0 %}今日まで{% else %}あと{{ t.days_left }}日{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}<p>締切が近い課題はありません。</p>{% endif %}
+        </div>
+
+        <div class="card wide">
+            <h2>直近30日の勉強時間(分)</h2>
+            <canvas id="lineChart"></canvas>
+        </div>
+
+        <div class="card wide">
+            <h2>科目別の課題数と単位数</h2>
+            {% if subject_overview %}
+            <table>
+                <tr><th>科目</th><th>単位数</th><th>課題数</th></tr>
+                {% for r in subject_overview %}
+                <tr><td>{{ r.subject }}</td><td>{{ r.credits }}</td><td>{{ r.task_count }}</td></tr>
+                {% endfor %}
+            </table>
+            {% else %}<p>科目がまだ登録されていません。</p>{% endif %}
+        </div>
+
+    </main>
 </div>
+
+<script>
+    const studyBySubject = {{ study_by_subject | tojson }};
+    const dailyStudy = {{ daily_study | tojson }};
+
+    if (studyBySubject.length > 0) {
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+                labels: studyBySubject.map(d => d.subject),
+                datasets: [{ label: '勉強時間(分)', data: studyBySubject.map(d => d.minutes) }]
+            },
+            options: { indexAxis: 'y', scales: { x: { beginAtZero: true } } }
+        });
+    }
+
+    new Chart(document.getElementById('lineChart'), {
+        type: 'line',
+        data: {
+            labels: dailyStudy.map(d => d.date),
+            datasets: [{ label: '勉強時間(分)', data: dailyStudy.map(d => d.minutes),
+                         tension: 0.3, fill: true }]
+        },
+        options: { scales: { y: { beginAtZero: true } } }
+    });
+</script>
 </body>
 </html>
