@@ -29,7 +29,7 @@
                 <td><a href="{{ url_for('task.edit', task_id=task.id) }}">編集</a></td>
                 <td>{{ task.subject.name }}</td>
                 <td>{{ task.title }}</td>
-                <td>{{ task.due_date }}</td>
+                <td>{{ task.due_date }}{% if task.due_time %} {{ task.due_time.strftime('%H:%M') }}{% endif %}</td>
                 <td>{{ task.status }}</td>
             </tr>
             {% endfor %}

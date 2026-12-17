@@ -1,4 +1,4 @@
-from peewee import Model, ForeignKeyField, CharField, DateField
+from peewee import Model, ForeignKeyField, CharField, DateField, TimeField
 from .db import db
 from .subject import Subject
 
@@ -9,6 +9,7 @@ class Task(Model):
     subject = ForeignKeyField(Subject, backref='tasks')
     title = CharField()
     due_date = DateField()
+    due_time = TimeField(null=True)  # 締切の時刻(省略可)
     status = CharField(default='未着手')
 
     class Meta:

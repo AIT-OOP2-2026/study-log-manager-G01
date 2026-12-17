@@ -18,4 +18,7 @@ MODELS = [
 def initialize_database():
     db.connect()
     db.create_tables(MODELS, safe=True)
+    # 既存のDBには due_time 列が無いので、足りなければ追加する
+    if 'due_time' not in [c.name for c in db.get_columns('task')]:
+        db.execute_sql('ALTER TABLE task ADD COLUMN due_time TIME NULL')
     db.close()
