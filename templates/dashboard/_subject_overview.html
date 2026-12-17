@@ -1,0 +1,27 @@
+{# 科目別の課題数と単位数の一覧(表) #}
+{# 受け取る変数: subject_overview = [{'subject': 科目名, 'credits': 単位数, 'task_count': 課題数}, ...] #}
+<section>
+    <h2>科目別の課題数と単位数</h2>
+    {% if subject_overview %}
+    <table>
+        <thead>
+            <tr>
+                <th>科目</th>
+                <th>単位数</th>
+                <th>課題数</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in subject_overview %}
+            <tr>
+                <td>{{ row.subject }}</td>
+                <td>{{ row.credits }}</td>
+                <td>{{ row.task_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>科目がまだ登録されていません。</p>
+    {% endif %}
+</section>

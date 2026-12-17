@@ -1,0 +1,35 @@
+{# 科目別の勉強時間合計(棒グラフ) #}
+{# 受け取る変数: study_by_subject = [{'subject': 科目名, 'minutes': 合計分}, ...] #}
+{# 前提: Chart.js は index.html 側で1回だけ読み込む(ここでは読み込まない) #}
+<section>
+    <h2>科目別の勉強時間(分)</h2>
+    {% if study_by_subject %}
+    <div style="max-width: 600px;">
+        <canvas id="studyBySubjectChart"></canvas>
+    </div>
+    <script>
+        // 即時関数で囲み、const の名前が他の集計のスクリプトと重ならないようにする
+        // DOMContentLoaded で実行するので、Chart.js が index.html の後ろで読み込まれていても動く
+        (function () {
+            document.addEventListener('DOMContentLoaded', function () {
+                const data = {{ study_by_subject | tojson }};
+                new Chart(document.getElementById('studyBySubjectChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: data.map(d => d.subject),
+                        datasets: [{
+                            label: '勉強時間(分)',
+                            data: data.map(d => d.minutes),
+                        }]
+                    },
+                    options: {
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            });
+        })();
+    </script>
+    {% else %}
+    <p>勉強記録がまだありません。</p>
+    {% endif %}
+</section>
