@@ -1,0 +1,30 @@
+{# 科目別の勉強時間合計(棒グラフ) #}
+{# 受け取る変数: study_by_subject = [{'subject': 科目名, 'minutes': 合計分}, ...] #}
+<section>
+    <h2>科目別の勉強時間(分)</h2>
+    {% if study_by_subject %}
+    <div style="max-width: 600px;">
+        <canvas id="studyBySubjectChart"></canvas>
+    </div>
+    {# index.html などで Chart.js を読み込み済みなら、次の1行は不要 #}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const studyBySubject = {{ study_by_subject | tojson }};
+        new Chart(document.getElementById('studyBySubjectChart'), {
+            type: 'bar',
+            data: {
+                labels: studyBySubject.map(d => d.subject),
+                datasets: [{
+                    label: '勉強時間(分)',
+                    data: studyBySubject.map(d => d.minutes),
+                }]
+            },
+            options: {
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+    {% else %}
+    <p>勉強記録がまだありません。</p>
+    {% endif %}
+</section>
