@@ -1,0 +1,42 @@
+
+<div>
+    <h2>締切が近い課題</h2>
+
+    {% if upcoming_tasks %}
+    <table border="1">
+        <thead>
+            <tr>
+                <th>課題名</th>
+                <th>科目</th>
+                <th>締切日</th>
+                <th>残り日数</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for task in upcoming_tasks %}
+            <tr>
+                <td>{{ task.title }}</td>
+
+                <td>{{ task.subject }}</td>
+
+                <td>{{ task.due_date }}</td>
+
+                <td>
+                    {% if task.days_left < 0 %}
+                        期限切れ
+                    {% elif task.days_left == 0 %}
+                        今日まで
+                    {% else %}
+                        あと{{ task.days_left }}日
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+        <p>現在、締切が近い課題はありません。</p>
+    {% endif %}
+</div>

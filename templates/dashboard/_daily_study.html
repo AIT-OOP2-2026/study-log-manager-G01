@@ -1,0 +1,73 @@
+
+<div>
+    <h2>直近30日間の勉強時間</h2>
+
+    <canvas
+        id="dailyStudyChart"
+        data-study='{{ daily_study | tojson }}'>
+    </canvas>
+</div>
+
+<script>
+(function() {
+
+    // グラフを表示する場所
+    const dailyCtx = document.getElementById('dailyStudyChart');
+
+    // Flaskから勉強時間データを取得
+    const dailyStudyData = JSON.parse(dailyCtx.dataset.study);
+
+    // グラフ用のデータを作成
+    const dailyLabels = dailyStudyData.map(item => item.date);
+    const dailyMinutes = dailyStudyData.map(item => item.minutes);
+
+    // 折れ線グラフを作成
+    new Chart(dailyCtx, {
+        type: 'line',
+
+        data: {
+            labels: dailyLabels,
+
+            datasets: [{
+                label: '勉強時間（分）',
+                data: dailyMinutes,
+
+                borderColor: 'blue',
+                backgroundColor: 'rgba(0, 0, 255, 0.1)',
+
+                borderWidth: 2,
+                tension: 0.3,
+                fill: true
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: '勉強時間（分）'
+                    }
+                },
+
+                x: {
+                    title: {
+                        display: true,
+                        text: '日付'
+                    }
+                }
+            }
+        }
+    });
+
+})();
+</script>
