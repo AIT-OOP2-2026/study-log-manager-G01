@@ -4,16 +4,49 @@
     <meta charset="UTF-8">
     <title>勉強管理アプリ</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+    {# グラフ用。各部品から Chart が使える #}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+<div class="layout">
 
-    <h1>勉強管理アプリ</h1>
-    <ul>
-      <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
-      <li><a href="{{ url_for('subject.list') }}">科目</a></li>
-      <li><a href="{{ url_for('task.list') }}">課題</a></li>
-      <li><a href="{{ url_for('study_log.list') }}">勉強記録</a></li>
-    </ul>
+    {# ===== 左: メニュー ===== #}
+    <nav class="card sidebar">
+        <h1>勉強管理アプリ</h1>
 
+        <h3>科目</h3>
+        <ul>
+            <li><a href="{{ url_for('subject.add') }}">新規登録</a></li>
+            <li><a href="{{ url_for('subject.list') }}">科目一覧</a></li>
+        </ul>
+
+        <h3>課題</h3>
+        <ul>
+            <li><a href="{{ url_for('task.add') }}">新規登録</a></li>
+            <li><a href="{{ url_for('task.list') }}">課題一覧</a></li>
+        </ul>
+
+        <h3>勉強記録</h3>
+        <ul>
+            <li><a href="{{ url_for('study_log.add') }}">新規登録</a></li>
+            <li><a href="{{ url_for('study_log.list') }}">勉強記録一覧</a></li>
+        </ul>
+
+        <h3>ユーザー</h3>
+        <ul>
+            <li><a href="{{ url_for('user.add') }}">新規登録</a></li>
+            <li><a href="{{ url_for('user.list') }}">ユーザー一覧</a></li>
+        </ul>
+    </nav>
+
+    {# ===== 右: 集計(担当ごとの部品をカードで包む。このファイルはリーダーのみ編集) ===== #}
+    <main class="dashboard">
+        <div class="card">{% include 'dashboard/_study_by_subject.html' %}</div>
+        <div class="card">{% include 'dashboard/_upcoming_tasks.html' %}</div>
+        <div class="card wide">{% include 'dashboard/_daily_study.html' %}</div>
+        <div class="card wide">{% include 'dashboard/_subject_overview.html' %}</div>
+    </main>
+
+</div>
 </body>
 </html>

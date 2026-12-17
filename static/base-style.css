@@ -37,3 +37,62 @@ th {
 .breadcrumb li:nth-last-child()::after {
   content: "";
 }
+
+/* ===== TOPページ(ダッシュボード)のレイアウト ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  overflow: hidden;
+}
+
+.sidebar h1 {
+  font-size: 1.5rem;
+  margin-top: 0;
+}
+
+.sidebar h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.25rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0.75rem;
+}
+
+.sidebar li {
+  margin: 0.4rem 0;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.dashboard .wide {
+  grid-column: 1 / -1;
+}
+
+.dashboard h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+/* 画面が狭いときは1列にする */
+@media (max-width: 800px) {
+  .layout,
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
