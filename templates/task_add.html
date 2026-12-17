@@ -22,7 +22,8 @@
             </select>
         </label><br>
         <label>課題名: <input type="text" name="title" required></label><br>
-        <label>締切: <input type="date" name="due_date" required></label><br>
+        <label>締切日: <input type="date" name="due_date" required></label><br>
+        <label>締切時刻(任意): <input type="time" name="due_time"></label><br>
         <label>状態:
             <select name="status" required>
                 {% for s in statuses %}
