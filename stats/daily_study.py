@@ -31,7 +31,8 @@ def get_daily_study():
         for row in query
     }
 
-    # 30日分の日付を作り、記録がない日は0分にする
+    # 30日分の日付を作成する
+    # 記録がない日は0分にする
     result = []
 
     for i in range(30):

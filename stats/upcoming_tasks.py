@@ -7,11 +7,12 @@ from models import Task, Subject
 def get_upcoming_tasks(limit=10):
     today = date.today()
 
-    # TaskとSubjectを結合して締切日の近い順に取得
+    # TaskとSubjectを結合して取得、期限切れの課題は除外する
     query = (
         Task
         .select(Task, Subject)
         .join(Subject)
+        .where(Task.due_date >= today)
         .order_by(Task.due_date.asc())
         .limit(limit)
     )

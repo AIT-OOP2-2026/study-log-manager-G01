@@ -8,31 +8,33 @@
     </canvas>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <script>
+(function() {
+
     // グラフを表示する場所
-    const ctx = document.getElementById('dailyStudyChart');
+    const dailyCtx = document.getElementById('dailyStudyChart');
 
     // Flaskから勉強時間データを取得
-    const studyData = JSON.parse(ctx.dataset.study);
+    const dailyStudyData = JSON.parse(dailyCtx.dataset.study);
 
     // グラフ用のデータを作成
-    const labels = studyData.map(item => item.date);
-    const minutes = studyData.map(item => item.minutes);
+    const dailyLabels = dailyStudyData.map(item => item.date);
+    const dailyMinutes = dailyStudyData.map(item => item.minutes);
 
     // 折れ線グラフを作成
-    new Chart(ctx, {
+    new Chart(dailyCtx, {
         type: 'line',
 
         data: {
-            labels: labels,
+            labels: dailyLabels,
 
             datasets: [{
                 label: '勉強時間（分）',
-                data: minutes,
+                data: dailyMinutes,
+
                 borderColor: 'blue',
                 backgroundColor: 'rgba(0, 0, 255, 0.1)',
+
                 borderWidth: 2,
                 tension: 0.3,
                 fill: true
@@ -41,6 +43,12 @@
 
         options: {
             responsive: true,
+
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
 
             scales: {
                 y: {
@@ -60,4 +68,6 @@
             }
         }
     });
+
+})();
 </script>
